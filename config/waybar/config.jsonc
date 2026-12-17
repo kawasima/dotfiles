@@ -1,0 +1,158 @@
+// Floating "pill" bar, Catppuccin Mocha. Styling lives in style.css.
+{
+    "layer": "top",
+    "position": "top",
+    "margin-top": 6,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 0,
+    "log-level": "error",
+
+    "modules-left": ["group/info", "group/system"],
+    "modules-center": ["sway/workspaces", "sway/mode"],
+    "modules-right": ["group/status", "group/connect"],
+
+    // ---- groups (each one becomes a rounded card) -------------------------
+    "group/info": {
+        "orientation": "horizontal",
+        "modules": ["custom/launcher", "custom/weather"]
+    },
+    "group/system": {
+        "orientation": "horizontal",
+        "modules": ["cpu", "memory", "disk"]
+    },
+    "group/status": {
+        "orientation": "horizontal",
+        "modules": ["custom/ime", "pulseaudio", "pulseaudio#mic", "backlight", "battery", "clock"]
+    },
+    "group/connect": {
+        "orientation": "horizontal",
+        "modules": ["network", "bluetooth", "custom/osk", "tray"]
+    },
+
+    // ---- left ---------------------------------------------------------------
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip": false,
+        "on-click": "wofi --show drun"
+    },
+    // wttr.in picks the location from your IP; put a city after the slash to pin it.
+    "custom/weather": {
+        "exec": "curl -sf 'https://wttr.in/?format=%c%t+%w' | sed 's/  */ /g'",
+        "interval": 1800,
+        "format": "{}",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "<span color='#89b4fa'></span> {usage}%",
+        "interval": 5,
+        "tooltip": false
+    },
+    "memory": {
+        "format": "<span color='#f38ba8'></span> {used:0.1f}G",
+        "interval": 10
+    },
+    "disk": {
+        "format": "<span color='#a6e3a1'>󰋊</span> {free}",
+        "path": "/",
+        "interval": 300
+    },
+
+    // ---- center: dots ---------------------------------------------------------
+    "sway/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "default": "",
+            "focused": "",
+            "urgent": ""
+        },
+        "persistent-workspaces": {
+            "1": [], "2": [], "3": [], "4": [], "5": [],
+            "6": [], "7": [], "8": [], "9": []
+        },
+        "disable-scroll-wraparound": true
+    },
+    "sway/mode": {
+        "format": " {}"
+    },
+
+    // ---- right --------------------------------------------------------------
+    // fcitx5-remote: 2 = Japanese input active, 1 = direct input.
+    "custom/ime": {
+        "exec": "[ \"$(fcitx5-remote)\" = 2 ] && echo 'あ' || echo 'A'",
+        "interval": 1,
+        "format": "<span color='#f9e2af'>󰌌</span> {}",
+        "tooltip": false,
+        "on-click": "fcitx5-remote -t"
+    },
+    "pulseaudio": {
+        "format": "<span color='#a6e3a1'>{icon}</span> {volume}%",
+        "format-muted": "<span color='#6c7086'>󰝟</span> mute",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+        "on-click-right": "pavucontrol",
+        "tooltip": false
+    },
+    "pulseaudio#mic": {
+        "format": "{format_source}",
+        "format-source": "<span color='#f38ba8'>󰍬</span> {volume}%",
+        "format-source-muted": "<span color='#6c7086'>󰍭</span> mute",
+        "on-click": "pactl set-source-mute @DEFAULT_SOURCE@ toggle",
+        "tooltip": false
+    },
+    "backlight": {
+        "format": "<span color='#f9e2af'>{icon}</span> {percent}%",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip": false
+    },
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "<span color='#a6e3a1'>{icon}</span> {capacity}%",
+        "format-charging": "<span color='#a6e3a1'>󰂄</span> {capacity}%",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+        "tooltip-format": "{timeTo}"
+    },
+    "clock": {
+        "format": "<span color='#89b4fa'>󰥔</span> {:%H:%M | %a %d %b}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        }
+    },
+
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}/{cidr}",
+        "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}",
+        "on-click": "alacritty -e nmtui"
+    },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}"
+    },
+    // Shown only where wvkbd is installed (see sway/hosts/).
+    "custom/osk": {
+        "exec": "echo 󰌌",
+        "exec-if": "command -v wvkbd-mobintl",
+        "interval": "once",
+        "format": "{}",
+        "tooltip-format": "On-screen keyboard",
+        "on-click": "pkill --signal SIGRTMIN -x wvkbd-mobintl"
+    },
+    "tray": {
+        "icon-size": 14,
+        "spacing": 8
+    }
+}

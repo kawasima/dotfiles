@@ -1,15 +1,30 @@
 *~
+\#*\#
+.#*
+.DS_Store
+
+# Emacs: generated state (packages, native-comp cache, no-littering var/)
+config/emacs/elpa/
+config/emacs/eln-cache/
+config/emacs/var/
+config/emacs/tree-sitter/
+config/emacs/auto-save-list/
+config/emacs/etc/gnus/
+
+# fish: universal variables are machine state
+config/fish/fish_variables
+
+# git: machine-local overrides (proxy etc.)
+config/git/config.local
+
+# Leiningen (legacy)
 .lein/repl-history
 .lein/repl-port
 .lein/self-installs
-.emacs.d/ac-comphist.dat
-.emacs.d/ede-projects.el
-.emacs.d/elpa/
-.emacs.d/kkcrc
-.emacs.d/recentf
-.emacs.d/semanticdb/
-.emacs.d/tramp
-.emacs.d/var
-.emacs.d/eshell
-.emacs.d/init/init-proxy.el
-\#*
+
+# fcitx5: generated keyboard layout cache
+config/fcitx5/conf/cached_layouts
+
+# Machine-local files (see install/install.sh)
+config/alacritty/local.toml
+config/sway/host

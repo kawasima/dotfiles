@@ -1,0 +1,36 @@
+[Hotkey]
+# Enumerate when press trigger key repeatedly
+EnumerateWithTriggerKeys=True
+# Skip first input method while enumerating
+EnumerateSkipFirst=False
+# Modifier-only hotkeys fire only when released within this many ms
+ModifierOnlyKeyTimeout=250
+
+# Left Ctrl tapped alone toggles the IME (Caps Lock is the working Ctrl).
+# Default Control+space is dropped: it is Emacs's set-mark.
+[Hotkey/TriggerKeys]
+0=Control_L
+
+# Default Shift_L tap switches IM temporarily: too easy to hit by accident.
+[Hotkey/AltTriggerKeys]
+
+[Hotkey/EnumerateForwardKeys]
+
+[Hotkey/EnumerateBackwardKeys]
+
+# Default Super+space collides with sway's $mod+space.
+[Hotkey/EnumerateGroupForwardKeys]
+
+[Hotkey/EnumerateGroupBackwardKeys]
+
+[Hotkey/ActivateKeys]
+
+[Hotkey/DeactivateKeys]
+
+[Behavior]
+# Start each window in direct (English) input
+ActiveByDefault=False
+# IME on/off state per window (No / All / PerProgram)
+ShareInputState=No
+# Show a popup with the IM name when switching
+ShowInputMethodInformation=True

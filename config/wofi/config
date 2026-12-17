@@ -1,0 +1,9 @@
+allow_images=true
+image_size=24
+width=560
+height=380
+location=center
+prompt=Search
+insensitive=true
+hide_scroll=true
+no_actions=true

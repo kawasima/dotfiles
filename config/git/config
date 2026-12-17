@@ -1,0 +1,41 @@
+[user]
+	email = kawasima1016@gmail.com
+	name = kawasima
+[init]
+	defaultBranch = main
+[alias]
+	st = status
+	ci = commit
+	co = checkout
+	sw = switch
+	lg = log --graph --oneline --decorate
+[core]
+	pager = less -FRX
+[column]
+	ui = auto
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[diff]
+	algorithm = histogram
+	colorMoved = default
+	renames = true
+[merge]
+	conflictStyle = zdiff3
+[rerere]
+	enabled = true
+[fetch]
+	prune = true
+	pruneTags = true
+[push]
+	default = simple
+	autoSetupRemote = true
+	followTags = true
+[url "https://"]
+	insteadOf = git://
+# Machine-local settings (credential helper, proxy etc.); ignored if missing.
+# The credential helper lives there because its path differs per OS
+# (e.g. osxkeychain on macOS, git-credential-netrc on Arch).
+[include]
+	path = ~/.config/git/config.local

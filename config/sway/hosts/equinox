@@ -1,0 +1,27 @@
+# GPD Pocket 3 (equinox): the built-in panel DSI-1 is natively portrait.
+# Included from ../config through the `host` link that install.sh creates.
+
+input "10182:275:GXTP7380:00_27C6:0113" {
+  map_to_output DSI-1
+}
+input "10182:275:GXTP7380:00_27C6:0113_Stylus" {
+  map_to_output DSI-1
+}
+
+output DSI-1 transform 90
+
+# Follow the accelerometer (iio-sensor-proxy); $mod+Shift+r toggles rotation lock.
+exec ~/.config/sway/scripts/autorotate.sh
+bindsym $mod+Shift+r exec ~/.config/sway/scripts/autorotate.sh toggle
+
+# Lid: blank the panel while closed (logind still suspends when undocked).
+# --reload re-applies the current lid state whenever the config is reloaded.
+bindswitch --reload --locked lid:on  output DSI-1 disable
+bindswitch --reload --locked lid:off output DSI-1 enable
+
+# On-screen keyboard. The Pocket 3 reports no tablet-mode switch, so it is
+# toggled by hand: $mod+o or the keyboard button in waybar.
+exec wvkbd-mobintl --hidden -L 300 --fn "RobotoMono Nerd Font 18" \
+    --bg 11111b --fg 313244 --fg-sp 45475a --press 89b4fa --press-sp 89b4fa \
+    --text cdd6f4 --text-sp cdd6f4 --corner-radius 8
+bindsym $mod+o exec pkill --signal SIGRTMIN -x wvkbd-mobintl

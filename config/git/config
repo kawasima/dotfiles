@@ -11,6 +11,7 @@
 	lg = log --graph --oneline --decorate
 [core]
 	pager = less -FRX
+	autocrlf = input
 [column]
 	ui = auto
 [branch]
@@ -34,8 +35,16 @@
 	followTags = true
 [url "https://"]
 	insteadOf = git://
-# Machine-local settings (credential helper, proxy etc.); ignored if missing.
-# The credential helper lives there because its path differs per OS
-# (e.g. osxkeychain on macOS, git-credential-netrc on Arch).
+# GitHub: authenticate through the gh CLI (found via PATH), whatever the OS.
+# The empty helper clears any helper set earlier for these hosts.
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+# Machine-local settings (other credential helpers, proxy etc.); ignored if
+# missing. Helpers whose path differs per OS (osxkeychain on macOS,
+# git-credential-netrc on Arch...) belong there.
 [include]
 	path = ~/.config/git/config.local

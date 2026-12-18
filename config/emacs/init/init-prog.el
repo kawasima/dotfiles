@@ -44,27 +44,35 @@ Each FROM is a major mode to remap or a file-name regexp.")
               (add-to-list 'auto-mode-alist (cons f ts-mode))
             (add-to-list 'major-mode-remap-alist (cons f ts-mode))))))))
 
-;;; LSP
+;;; LSP (eglot)
+;;
+;; eglot starts only when one of the listed servers is on PATH, so machines
+;; without a server just get the plain major mode.  Which server eglot
+;; actually runs comes from `eglot-server-programs'.
 (defvar my/eglot-servers
-  '((js-ts-mode         . "typescript-language-server")
-    (typescript-ts-mode . "typescript-language-server")
-    (tsx-ts-mode        . "typescript-language-server")
-    (go-ts-mode         . "gopls")
-    (rust-ts-mode       . "rust-analyzer")
-    (ruby-ts-mode       . "ruby-lsp")
-    ;; Classic modes, used where tree-sitter is unavailable (Emacs 30
-    ;; without grammars, or a build without tree-sitter).
-    (js-mode            . "typescript-language-server")
-    (go-mode            . "gopls")
-    (rust-mode          . "rust-analyzer")
-    (ruby-mode          . "ruby-lsp")
-    (elm-mode           . "elm-language-server"))
-  "Major modes in which eglot starts automatically, with the server it needs.")
+  '(((js-ts-mode typescript-ts-mode tsx-ts-mode js-mode)
+     "typescript-language-server")
+    ((go-ts-mode go-mode)               "gopls")
+    ((rust-ts-mode rust-mode)           "rust-analyzer")
+    ((ruby-ts-mode ruby-mode)           "ruby-lsp" "solargraph")
+    ((python-ts-mode python-mode)
+     "basedpyright-langserver" "pyright-langserver" "pylsp")
+    ((java-ts-mode java-mode)           "jdtls")
+    ((clojure-ts-mode clojure-mode)     "clojure-lsp")
+    ((css-ts-mode css-mode)             "vscode-css-language-server")
+    ((yaml-ts-mode)                     "yaml-language-server")
+    ((dockerfile-ts-mode)               "docker-langserver")
+    ((bash-ts-mode sh-mode)             "bash-language-server")
+    ((terraform-mode)                   "terraform-ls")
+    ((elm-mode)                         "elm-language-server"))
+  "Major modes in which eglot starts automatically, with the servers
+any one of which must be installed.")
 
 (defun my/eglot-ensure-if-available ()
-  "Start eglot when the language server for this mode is installed."
-  (when-let* ((server (alist-get major-mode my/eglot-servers)))
-    (when (executable-find server)
+  "Start eglot when a language server for this mode is installed."
+  (when-let* ((entry (seq-find (lambda (e) (memq major-mode (car e)))
+                               my/eglot-servers)))
+    (when (seq-some #'executable-find (cdr entry))
       (eglot-ensure))))
 
 (defvar my/format-on-save-modes
@@ -74,7 +82,7 @@ Each FROM is a major mode to remap or a file-name regexp.")
 (use-package eglot
   :ensure nil
   :hook
-  ((prog-mode . my/eglot-ensure-if-available)
+  (((prog-mode yaml-ts-mode) . my/eglot-ensure-if-available)
    (eglot-managed-mode
     . (lambda ()
         (when (memq major-mode my/format-on-save-modes)
@@ -84,7 +92,16 @@ Each FROM is a major mode to remap or a file-name regexp.")
               ("C-c a" . eglot-code-actions))
   :custom
   (eglot-autoshutdown t)
-  (eglot-events-buffer-config '(:size 0)))
+  (eglot-events-buffer-config '(:size 0))
+  :config
+  ;; Server settings carried over from the former lsp-mode setup.
+  (setq-default eglot-workspace-configuration
+                '(:gopls (:analyses (:nilness t :unusedwrite t :unusedparams t))
+                  :rust-analyzer (:check (:command "clippy")))))
+
+;;; Debugging (Debug Adapter Protocol; replaces dap-mode)
+(use-package dape
+  :commands dape)
 
 ;;; Diagnostics (replaces flycheck)
 (use-package flymake

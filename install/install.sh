@@ -78,7 +78,16 @@ if [[ $os == Linux ]]; then
     fi
 fi
 
-# Machine-local files (gitignored) worth creating by hand:
-for f in "$dotfiles/config/git/config.local"; do
-    [[ -e $f ]] || echo "note    optional: $f (credential helper, proxy)"
+# Claude Code skills: link each claude/skills/<name> into ~/.claude/skills.
+run mkdir -p "$HOME/.claude/skills"
+for skill in "$dotfiles"/claude/skills/*/; do
+    [[ -d $skill ]] || continue
+    skill="${skill%/}"
+    link "$skill" "$HOME/.claude/skills/$(basename "$skill")"
 done
+
+# Machine-local files (gitignored) worth creating by hand:
+[[ -e $dotfiles/config/git/config.local ]] ||
+    echo "note    optional: config/git/config.local (credential helper, proxy)"
+[[ -e $dotfiles/config/emacs/local.el ]] ||
+    echo "note    optional: config/emacs/local.el (proxy etc.)"

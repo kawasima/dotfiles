@@ -14,6 +14,8 @@ config/emacs/var/
 config/emacs/tree-sitter/
 config/emacs/auto-save-list/
 config/emacs/etc/gnus/
+# Machine-local settings (proxy etc.)
+config/emacs/local.el
 
 # fish: universal variables are machine state
 config/fish/fish_variables

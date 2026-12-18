@@ -1,10 +1,15 @@
 ;;; init.el --- Emacs configuration  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
-;; Requires Emacs 30+ (tested on 31); Emacs 31-only features are guarded.  Packages are installed on demand
-;; from GNU ELPA / NonGNU ELPA / MELPA via the built-in `use-package'.
+;; Requires Emacs 30+ (tested on 31); Emacs 31-only features are guarded.
+;; Packages are installed on demand from GNU ELPA / NonGNU ELPA / MELPA
+;; via the built-in `use-package'.
 
 ;;; Code:
+
+;; Machine-local settings (proxy etc.), gitignored; skipped if missing.
+;; Loaded first so that a proxy applies to package downloads too.
+(load (expand-file-name "local" user-emacs-directory) 'noerror 'nomessage)
 
 ;;; Package management
 (require 'package)
@@ -27,6 +32,7 @@
 (load custom-file 'noerror 'nomessage)
 
 (add-to-list 'load-path (expand-file-name "init" user-emacs-directory))
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 
 ;; A GUI Emacs started from the macOS Dock does not inherit the shell's
 ;; PATH, so language servers, rg etc. would not be found.  Must run
@@ -44,8 +50,10 @@
 (require 'init-prog)
 (require 'init-lang)
 (require 'init-clojure)
+(require 'init-java)
 (require 'init-org)
 (require 'init-notes)
 (require 'init-tools)
+(require 'init-ai)
 
 ;;; init.el ends here

@@ -3,6 +3,10 @@
 .#*
 .DS_Store
 
+# Language-server caches created in project dirs (clojure-lsp, clj-kondo)
+.clj-kondo/
+.lsp/
+
 # Emacs: generated state (packages, native-comp cache, no-littering var/)
 config/emacs/elpa/
 config/emacs/eln-cache/

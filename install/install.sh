@@ -91,3 +91,5 @@ done
     echo "note    optional: config/git/config.local (credential helper, proxy)"
 [[ -e $dotfiles/config/emacs/local.el ]] ||
     echo "note    optional: config/emacs/local.el (proxy etc.)"
+[[ -e $dotfiles/config/fish/conf.d/local.fish ]] ||
+    echo "note    optional: config/fish/conf.d/local.fish (PATH, tool init)"

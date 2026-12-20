@@ -15,6 +15,7 @@ kawasimaのdotfilesリポジトリ。macOSとLinuxの複数端末で設定を共
 - git: `config/git/config.local`（credential helper、プロキシなど）
 - Emacs: `config/emacs/local.el`（プロキシなど。init.elの先頭で読み込まれる）
 - Alacritty: `config/alacritty/local.toml`
+- fish: `config/fish/conf.d/local.fish`（PATHやツールの初期化など。fishが`conf.d/`を自動で読み込む）
 - sway: `config/sway/hosts/<hostname>`（機種固有の出力・入力デバイス設定。`install.sh`が`config/sway/host`としてリンクする）
 
 ### インストールスクリプトとの整合性

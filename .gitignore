@@ -19,6 +19,8 @@ config/emacs/local.el
 
 # fish: universal variables are machine state
 config/fish/fish_variables
+# fish: machine-local settings (PATH, tool init)
+config/fish/conf.d/local.fish
 
 # git: machine-local overrides (proxy etc.)
 config/git/config.local

@@ -20,6 +20,11 @@ if status is-interactive
     if command -q fzf
         fzf --fish 2>/dev/null | source
     end
+
+    # git-wt: lets `git wt <branch>` cd into the worktree, plus completion
+    if command -q git-wt
+        git-wt --init fish | source
+    end
 end
 
 if status is-interactive

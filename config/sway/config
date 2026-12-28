@@ -272,6 +272,5 @@ exec alacritty
 include /etc/sway/config.d/*
 
 # Machine-specific settings (outputs, touch panels, rotation...):
-# hosts/<hostname>, linked to ./host by install.sh. Missing on machines
-# without a host file, which sway skips silently.
+# ./host is machine-local and gitignored. sway skips it silently if missing.
 include ~/.config/sway/host

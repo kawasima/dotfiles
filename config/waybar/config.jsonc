@@ -142,7 +142,7 @@
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}"
     },
-    // Shown only where wvkbd is installed (see sway/hosts/).
+    // Shown only where wvkbd is installed (started from sway/host).
     "custom/osk": {
         "exec": "echo 󰌌",
         "exec-if": "command -v wvkbd-mobintl",

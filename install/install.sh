@@ -14,8 +14,6 @@ dotfiles="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 stamp="$(date +%Y%m%d%H%M%S)"
 os="$(uname -s)"
-host="$(uname -n)"
-host="${host%%.*}"          # macOS may report foo.local
 
 # Wayland desktop / input method configs: only meaningful on Linux.
 linux_only=" sway swaylock waybar wofi fcitx5 "
@@ -68,16 +66,6 @@ for legacy in .emacs.d .emacs .emacs.el .tmux.conf .gitconfig; do
     fi
 done
 
-# sway: per-machine settings live in config/sway/hosts/<hostname>.
-if [[ $os == Linux ]]; then
-    host_conf="$dotfiles/config/sway/hosts/$host"
-    if [[ -f $host_conf ]]; then
-        link "hosts/$host" "$dotfiles/config/sway/host"
-    else
-        echo "note    no sway host file for '$host' (config/sway/hosts/$host)"
-    fi
-fi
-
 # Claude Code skills: link each claude/skills/<name> into ~/.claude/skills.
 run mkdir -p "$HOME/.claude/skills"
 for skill in "$dotfiles"/claude/skills/*/; do
@@ -93,3 +81,5 @@ done
     echo "note    optional: config/emacs/local.el (proxy etc.)"
 [[ -e $dotfiles/config/fish/conf.d/local.fish ]] ||
     echo "note    optional: config/fish/conf.d/local.fish (PATH, tool init)"
+[[ $os != Linux || -e $dotfiles/config/sway/host ]] ||
+    echo "note    optional: config/sway/host (outputs, scale, input devices)"

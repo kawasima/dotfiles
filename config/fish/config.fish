@@ -68,3 +68,13 @@ if status is-interactive
     set --global fish_pager_color_selected_description 6272a4
     set --global fish_pager_color_selected_prefix 8be9fd
 end
+
+# Start sway on console login (Linux). Only on tty1: the other consoles stay
+# plain for recovery. Kept last so sway inherits the PATH set up above.
+# Leaving sway logs out.
+if status is-login; and status is-interactive
+    and not set -q WAYLAND_DISPLAY
+    and test "$(tty)" = /dev/tty1
+    and command -q sway
+    exec sway
+end
